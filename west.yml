@@ -1,0 +1,24 @@
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.5.0
+      import:
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - hal_nxp
+          - mcuboot
+          - tinycrypt
+          - mbedtls
+          - zcbor
+          - littlefs
+          - libmetal
+          - fatfs
+
+  self:
+    path: iiot-gateway-project
