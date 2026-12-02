@@ -1,0 +1,6 @@
+board:
+  name: iiot_gateway
+  full_name: IIoT-Gateway
+  vendor: custom
+  socs:
+    - name: mimxrt1176

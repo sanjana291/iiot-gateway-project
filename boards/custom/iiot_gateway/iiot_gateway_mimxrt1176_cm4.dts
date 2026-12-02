@@ -1,0 +1,31 @@
+
+/*
+ * Copyright 2026 Sanjana S
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <nxp/imxrt/imxrt11xx/nxp_rt1170_cm4.dtsi>
+#include "iiot_gateway.dtsi"
+
+/ {
+	model = "IIoT Gateway Board";
+	compatible = "nxp,mimxrt1176";
+
+	chosen {
+    zephyr,flash-controller = &w25q64jv_ctrl;
+    zephyr,flash = &w25q64jv;
+    zephyr,sram = &ocram2;
+    nxp,m4-partition = &slot1_partition;
+	};
+};
+
+&gpt_hw_timer {
+	status = "okay";
+};
+
+&systick {
+	status = "okay";
+};

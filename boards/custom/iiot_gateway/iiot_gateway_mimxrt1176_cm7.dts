@@ -1,0 +1,41 @@
+/*
+ * Copyright 2026 Sanjana S
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <nxp/imxrt/imxrt11xx/nxp_rt1170_cm7.dtsi>
+#include "iiot_gateway.dtsi"
+
+/ {
+	model = "IIoT Gateway Board";
+	compatible = "nxp,mimxrt1176";
+
+	chosen {
+		zephyr,flash-controller = &w25q64jv_ctrl;
+		zephyr,flash = &w25q64jv;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,sram = &sdram0;
+		zephyr,dtcm = &dtcm;
+		zephyr,itcm = &itcm;
+	    zephyr,cpu1-region = &ocram;
+		zephyr,console = &lpuart10;
+		zephyr,shell-uart = &lpuart10;
+	};
+
+	sdram0: memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 DT_SIZE_M(16)>;
+	};
+
+};
+
+&gpt_hw_timer {
+	status = "okay";
+};
+
+&systick {
+	status = "okay";
+};

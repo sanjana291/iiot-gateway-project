@@ -1,0 +1,17 @@
+#
+# Copyright (c) 2026 Sanjana S
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+identifier: iiot_gateway/mimxrt1176/cm7
+name: IIoT Gateway (CM7)
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+  - xtools
+ram: 256
+flash: 8192
+vendor: custom
